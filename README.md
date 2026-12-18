@@ -3,7 +3,7 @@
 Generated output. Do not edit by hand: it is rebuilt from [ramboz/airlockjs](https://github.com/ramboz/airlockjs)
 (`demos/eds-target/generate-hosted.mjs`, spec 072 slice 06). The `.airlock-generated` file records the source commit.
 
-Open https://main--airlock-eds-demo--ramboz.aem.page/index.html
+Open https://main--airlock-eds-demo--adobe-rnd.aem.page/index.html
 
 - `/index.html?audience=vip` matches the Target XT audience and shows the VIP offer.
 - `/index.html?rum=stock` runs the stock OpTel path instead of the Airlock one.
