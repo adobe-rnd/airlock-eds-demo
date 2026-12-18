@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Airlock EDS Target demo (direct Alloy baseline)</title>
+    <link rel="canonical" href="https://main--airlock-eds-demo--adobe-rnd.aem.page/direct.html">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Fixture-only demo: a reserved hero and one Target XT block behind Airlock.">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="script-src 'nonce-aem' 'strict-dynamic' 'unsafe-inline' http: https:; base-uri 'self'; object-src 'none'; frame-src 'self' https:; require-trusted-types-for 'script';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <!-- Spec 072-07 baseline: stock aem-martech with Alloy on the main thread, and stock sampleRUM (no Airlock). -->
+    <script nonce="aem">
+      window.__demoRumVariant = 'stock';
+    </script>
+    <script nonce="aem" src="/scripts/aem.js" type="module"></script>
+    <script nonce="aem" src="/scripts/scripts-direct.js" type="module"></script>
+    <link rel="stylesheet" href="/styles/styles.css"/>
+    <!-- Stock aem-martech README step 1 (preload hints), plus the nonce this page's strict-dynamic CSP requires. -->
+    <link nonce="aem" rel="preload" as="script" crossorigin="anonymous" href="/plugins/martech/src/index.js"/>
+    <link nonce="aem" rel="preload" as="script" crossorigin="anonymous" href="/plugins/martech/src/alloy.min.js"/>
+    <link rel="preconnect" href="https://edge.adobedc.net"/>
+  </head>
+  <body>
+    <aside class="demo-notice" style="padding:.75rem 1rem;background:#fff4ce;color:#333;font:14px/1.4 sans-serif;text-align:center">
+      Demo site. By loading it you agree to its test setup: Adobe's Web SDK sets first-party identifier cookies (ECID and
+      related) and sends page and personalization requests to an Adobe test datastream. A small share of loads also sends
+      performance telemetry to ot.aem.live. No form or account data is collected. Close the tab to opt out.
+    </aside>
+
+    <header></header>
+    <main>
+      <div>
+        <div class="hero">
+          <div><div>
+            <h1 id="hero-heading">Control hero: ship fast static sites</h1>
+            <p>This is the default hero. A Target activity can replace it before first paint.</p>
+          </div></div>
+        </div>
+        <p>Plain page content sits between the two personalized areas.</p>
+        <div class="offer">
+          <div><div>Control offer</div></div>
+        </div>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>

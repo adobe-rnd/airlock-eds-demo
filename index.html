@@ -19,6 +19,11 @@
     <script nonce="aem" src="/scripts/aem.js" type="module"></script>
     <script nonce="aem" src="/scripts/scripts.js" type="module"></script>
     <link rel="stylesheet" href="/styles/styles.css"/>
+    <!-- The Airlock equivalent of aem-martech's preload hints (spec 072-07): the page-side modules and the Edge origin.
+         The worker's own fetches (worker script, Alloy bundle) cannot be preloaded from the document. -->
+    <link rel="modulepreload" href="/scripts/airlock/reserve-personalization.js"/>
+    <link rel="modulepreload" href="/scripts/airlock/martech.js"/>
+    <link rel="preconnect" href="https://edge.adobedc.net"/>
   </head>
   <body>
     <aside class="demo-notice" style="padding:.75rem 1rem;background:#fff4ce;color:#333;font:14px/1.4 sans-serif;text-align:center">
