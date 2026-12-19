@@ -1,3 +1,1 @@
-export default function decorate(block) {
-  block.dataset.demo = 'hero';
-}
+function t(e){e.dataset.demo="hero"}export{t as default};

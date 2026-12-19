@@ -16,11 +16,30 @@
       window.__demoRumVariant = new URLSearchParams(location.search).get('rum') === 'stock' ? 'stock' : 'airlock';
       if (window.__demoRumVariant === 'airlock') window.__airlockOwnsRum = true;
     </script>
+    <link nonce="aem" rel="preload" as="script" href="/scripts/airlock/alloy.min.js"/>
+    <link nonce="aem" rel="preload" as="script" href="/airlock/chambers/alloy.config.js"/>
+    <script nonce="aem">
+(function () {
+  var u = "/scripts/airlock/alloy-chamber.worker.js", h = new URL(u, location.href).href, w, failed = null, claimed = false;
+  try {
+    var t = window.trustedTypes, p = t && t.createPolicy && t.createPolicy("airlock-prestart", { createScriptURL: function (s) { if (s !== u) throw new TypeError("airlock prestart: unexpected worker URL"); return s; } });
+    w = new Worker(p ? p.createScriptURL(u) : u);
+    w.addEventListener("error", function (e) { failed = e; });
+  } catch (e) { return; }
+  Object.defineProperty(window, "__airlockPrestart", { value: Object.freeze({ claim: function (url) {
+    if (claimed || url !== h) return null;
+    claimed = true;
+    if (failed) setTimeout(function () { w.dispatchEvent(new ErrorEvent("error", { message: failed.message })); }, 0);
+    return w;
+  } }) });
+})();
+    </script>
     <script nonce="aem" src="/scripts/aem.js" type="module"></script>
     <script nonce="aem" src="/scripts/scripts.js" type="module"></script>
     <link rel="stylesheet" href="/styles/styles.css"/>
     <!-- The Airlock equivalent of aem-martech's preload hints (spec 072-07): the page-side modules and the Edge origin.
-         The worker's own fetches (worker script, Alloy bundle) cannot be preloaded from the document. -->
+         Spec 072-08: the head snippet starts the chamber worker at first parse (the martech boot adopts it), and the two preloads warm the
+         worker's own two fetches (Alloy, then the chamber config) into the HTTP cache, so its importScripts calls hit the cache. -->
     <link rel="modulepreload" href="/scripts/airlock/reserve-personalization.js"/>
     <link rel="modulepreload" href="/scripts/airlock/martech.js"/>
     <link rel="preconnect" href="https://edge.adobedc.net"/>
